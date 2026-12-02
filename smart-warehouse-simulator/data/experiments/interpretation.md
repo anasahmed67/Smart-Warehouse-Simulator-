@@ -1,6 +1,6 @@
-- **Fastest Completion**: **Scenario D (4 robots)** completed the 50-product workload fastest in **442.8 ticks** on average (63.2% faster than 1 robot at 1201.8 ticks).
-- **Highest Throughput**: **Scenario D (4 robots)** achieved the highest mean throughput at **11.30 tasks / 100 ticks**.
-- **Congestion Impact**: Increasing the fleet from 1 to 5 robots increased average waiting time per robot from **0.0** to **345.4 ticks** (+345.4 ticks), reflecting corridor and packing-station contention.
+- **Fastest Completion**: **Scenario E (5 robots)** completed the 50-product workload fastest in **373.2 ticks** on average (68.9% faster than 1 robot at 1201.8 ticks).
+- **Highest Throughput**: **Scenario E (5 robots)** achieved the highest mean throughput at **13.40 tasks / 100 ticks**.
+- **Congestion Impact**: Increasing the fleet from 1 to 5 robots increased average waiting time per robot from **0.0** to **68.3 ticks** (+68.3 ticks), reflecting corridor and packing-station contention.
 - **Diminishing Returns**: Marginal completion-time improvements began to diminish significantly at **4 robots**, where additional robots yielded smaller reductions (or contention overhead) relative to the initial scaling step.
-- **Pathfinding (BFS vs A\*)**: Both algorithms achieved **100.0%** success rate with identical mean path length (**12.00 steps**), while **A\*** explored **69.3% fewer nodes** (27.2 vs 88.8) in **144.22 ms** (vs 314.68 ms for BFS).
-- **Task Allocation (First vs Nearest Available)**: **First Available** completed the workload faster (438.8 vs 442.8 ticks) with total distance **1328** vs **1346 cells** and workload std **1.07** vs **1.22**.
+- **Pathfinding (BFS vs A\*)**: Both algorithms achieved **100.0%** success rate with identical mean path length (**12.00 steps**), while **A\*** explored **69.3% fewer nodes** (27.2 vs 88.8) in **18.31 ms** (vs 42.29 ms for BFS).
+- **Task Allocation (First vs Nearest Available)**: **First Available** completed the workload faster (439.6 vs 441.6 ticks) with total distance **1320** vs **1336 cells** and workload std **0.82** vs **1.21**.

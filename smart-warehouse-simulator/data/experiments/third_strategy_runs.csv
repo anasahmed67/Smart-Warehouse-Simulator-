@@ -1,11 +1,11 @@
 strategy,num_robots,random_seed,total_completion_time,average_delivery_time,total_distance,robot_utilization,workload_std
-First Available,4,42,473,35.64,1418,79.4926,1.118
-Nearest Available,4,42,448,34.22,1372,81.3058,1.5
-First Available,4,101,434,33.3,1324,81.1636,1.5
-Nearest Available,4,101,455,34.4,1384,81.2088,1.118
-First Available,4,202,439,32.02,1318,80.1822,1.118
-Nearest Available,4,202,423,31.38,1280,80.6738,0.866
-First Available,4,303,417,31.3,1268,81.235,1.118
+First Available,4,42,456,34.38,1390,81.1404,0.5
+Nearest Available,4,42,459,34.38,1388,80.3922,1.118
+First Available,4,101,444,33.52,1320,79.1104,1.118
+Nearest Available,4,101,422,31.76,1264,80.0355,1.118
+First Available,4,202,430,31.82,1292,80.3488,0.5
+Nearest Available,4,202,431,32.12,1312,81.3225,1.8028
+First Available,4,303,423,31.76,1270,79.9054,1.118
 Nearest Available,4,303,430,32.7,1312,81.5116,1.5
-First Available,4,404,431,32.32,1312,80.8585,0.5
-Nearest Available,4,404,458,34.16,1382,80.0218,1.118
+First Available,4,404,445,33.0,1326,79.1011,0.866
+Nearest Available,4,404,466,34.88,1404,79.882,0.5

@@ -1,0 +1,32 @@
+{
+  "width": 15,
+  "height": 15,
+  "num_shelves": 50,
+  "num_products": 50,
+  "robot_counts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scenario_ids": [
+    "Scenario A",
+    "Scenario B",
+    "Scenario C",
+    "Scenario D",
+    "Scenario E"
+  ],
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "max_steps": 2500,
+  "collection_ticks": 2,
+  "delivery_ticks": 2,
+  "third_experiment_robots": 4,
+  "task_arrival_rate": 1.0
+}

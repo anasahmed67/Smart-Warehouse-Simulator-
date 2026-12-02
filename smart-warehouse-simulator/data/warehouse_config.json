@@ -1,0 +1,45 @@
+{
+  "warehouse_name": "Default Fulfillment Center",
+  "grid_width": 20,
+  "grid_height": 15,
+  "packing_stations": [
+    { "id": "PS-1", "row": 14, "col": 9 }
+  ],
+  "shelves": [
+    { "id": "S-A1", "row": 2, "col": 3, "capacity": 20 },
+    { "id": "S-A2", "row": 2, "col": 4, "capacity": 20 },
+    { "id": "S-A3", "row": 2, "col": 5, "capacity": 20 },
+    { "id": "S-A4", "row": 2, "col": 6, "capacity": 20 },
+    { "id": "S-B1", "row": 5, "col": 3, "capacity": 20 },
+    { "id": "S-B2", "row": 5, "col": 4, "capacity": 20 },
+    { "id": "S-B3", "row": 5, "col": 5, "capacity": 20 },
+    { "id": "S-B4", "row": 5, "col": 6, "capacity": 20 },
+    { "id": "S-C1", "row": 2, "col": 12, "capacity": 20 },
+    { "id": "S-C2", "row": 2, "col": 13, "capacity": 20 },
+    { "id": "S-C3", "row": 2, "col": 14, "capacity": 20 },
+    { "id": "S-C4", "row": 2, "col": 15, "capacity": 20 },
+    { "id": "S-D1", "row": 5, "col": 12, "capacity": 20 },
+    { "id": "S-D2", "row": 5, "col": 13, "capacity": 20 },
+    { "id": "S-D3", "row": 5, "col": 14, "capacity": 20 },
+    { "id": "S-D4", "row": 5, "col": 15, "capacity": 20 },
+    { "id": "S-E1", "row": 9, "col": 3, "capacity": 20 },
+    { "id": "S-E2", "row": 9, "col": 4, "capacity": 20 },
+    { "id": "S-E3", "row": 9, "col": 5, "capacity": 20 },
+    { "id": "S-E4", "row": 9, "col": 6, "capacity": 20 },
+    { "id": "S-F1", "row": 9, "col": 12, "capacity": 20 },
+    { "id": "S-F2", "row": 9, "col": 13, "capacity": 20 },
+    { "id": "S-F3", "row": 9, "col": 14, "capacity": 20 },
+    { "id": "S-F4", "row": 9, "col": 15, "capacity": 20 }
+  ],
+  "obstacles": [
+    { "row": 0, "col": 0 },
+    { "row": 0, "col": 19 },
+    { "row": 7, "col": 9 }
+  ],
+  "simulation_defaults": {
+    "num_robots": 5,
+    "max_steps": 500,
+    "task_arrival_rate": 0.4,
+    "random_seed": 42
+  }
+}

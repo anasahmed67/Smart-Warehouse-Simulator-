@@ -138,8 +138,37 @@ def _inject_styles() -> None:
             color: var(--ink);
         }
 
+        [data-testid="stSidebar"][aria-expanded="true"] {
+            min-width: 280px;
+        }
+
+        [data-testid="stSidebar"][aria-expanded="false"] {
+            min-width: 0 !important;
+            border-right: none !important;
+        }
+
+        [data-testid="stSidebarHeader"] {
+            padding: 0.55rem 1rem 0.1rem 1rem !important;
+            min-height: 0 !important;
+        }
+
         [data-testid="stSidebarUserContent"] {
-            padding: 1.25rem 1.15rem 2rem 1.15rem !important;
+            padding: 0.25rem 1.05rem 1.5rem 1.05rem !important;
+        }
+
+        [data-testid="stSidebarContent"]::-webkit-scrollbar {
+            width: 7px;
+        }
+        [data-testid="stSidebarContent"]::-webkit-scrollbar-track {
+            background: var(--bg-card);
+        }
+        [data-testid="stSidebarContent"]::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border: 1px solid var(--bg-card);
+            border-radius: 2px;
+        }
+        [data-testid="stSidebarContent"]::-webkit-scrollbar-thumb:hover {
+            background: var(--ink-muted);
         }
 
         [data-testid="stSidebar"] h1,
@@ -152,21 +181,32 @@ def _inject_styles() -> None:
         }
 
         [data-testid="stSidebar"] h3 {
-            font-size: 0.92rem !important;
+            font-family: "JetBrains Mono", monospace !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-top: 0.25rem !important;
-            margin-bottom: 0.65rem !important;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted) !important;
+            margin-top: 0.95rem !important;
+            margin-bottom: 0.45rem !important;
+            padding-bottom: 4px;
+            border-bottom: 1.5px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        [data-testid="stSidebar"] hr {
+            border-top: 1.5px solid var(--border-subtle) !important;
+            margin: 0.8rem 0 0.6rem 0 !important;
         }
 
         .sidebar-brand {
-            padding: 0 0 12px 0;
-            margin-bottom: 12px;
+            padding: 0 0 10px 0;
+            margin-bottom: 8px;
             border-bottom: 2px solid var(--ink);
         }
         .sidebar-brand-title {
             font-family: "Archivo", sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: var(--ink);
@@ -174,49 +214,165 @@ def _inject_styles() -> None:
         }
         .sidebar-brand-sub {
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--ink-muted);
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            margin-top: 4px;
+            margin-top: 3px;
+        }
+        .sidebar-active-spec {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 3px 8px;
+            background-color: var(--bg-paper);
+            border: 1.5px solid var(--ink);
+            border-radius: var(--radius-sharp);
+            font-family: "JetBrains Mono", monospace;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .sidebar-active-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 1px;
+            background-color: var(--accent-orange);
+            display: inline-block;
+            flex-shrink: 0;
         }
 
-        [data-testid="stSidebar"] [data-baseweb="radio"] > div {
+        /* Sidebar Navigation Radio -> Crisp Industrial Nav Rail */
+        [data-testid="stSidebar"] [role="radiogroup"] {
+            display: flex;
+            flex-direction: column;
             gap: 4px;
         }
 
-        [data-testid="stSidebar"] [data-baseweb="radio"] label {
-            padding: 8px 11px !important;
-            border: 2px solid transparent;
-            border-radius: var(--radius-sharp);
-            margin-bottom: 2px;
-            font-weight: 600;
-            width: 100%;
-            transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+        [data-testid="stSidebar"] label[data-baseweb="radio"] {
+            display: flex !important;
+            align-items: center !important;
+            width: 100% !important;
+            padding: 7px 10px !important;
+            margin: 0 !important;
+            border: 2px solid transparent !important;
+            border-radius: var(--radius-sharp) !important;
+            background-color: transparent !important;
+            cursor: pointer;
+            transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
         }
 
-        [data-testid="stSidebar"] [data-baseweb="radio"] label:hover {
-            background-color: var(--bg-muted);
+        [data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child {
+            display: none !important;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            margin-right: 9px;
+            border: 1.5px solid var(--ink-muted);
+            border-radius: 1px;
+            background-color: transparent;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"] p,
+        [data-testid="stSidebar"] label[data-baseweb="radio"] span {
+            font-family: "Archivo", sans-serif !important;
+            font-size: 0.84rem !important;
+            font-weight: 600 !important;
+            line-height: 1.25 !important;
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
+            background-color: var(--bg-muted) !important;
+            border-color: var(--ink) !important;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:hover::before {
             border-color: var(--ink);
         }
 
-        [data-testid="stSidebar"] [data-baseweb="radio"] label:has(input:checked) {
-            background-color: var(--bg-muted);
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {
+            background-color: var(--bg-muted) !important;
+            border-color: var(--ink) !important;
+            box-shadow: 2px 2px 0 var(--ink) !important;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked)::before {
+            background-color: var(--accent-orange);
             border-color: var(--ink);
-            box-shadow: 2px 2px 0 var(--ink);
-            font-weight: 800;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) p,
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) span {
+            font-weight: 800 !important;
+        }
+
+        [data-testid="stSidebar"] label[data-baseweb="radio"]:focus-within {
+            outline: 2px solid var(--accent-orange) !important;
+            outline-offset: 2px !important;
+        }
+
+        /* Sidebar Sliders & Inputs */
+        [data-testid="stSidebar"] [data-testid="stSlider"] {
+            margin-bottom: 0.15rem !important;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {
+            width: 14px !important;
+            height: 14px !important;
+            border-radius: var(--radius-sharp) !important;
+            background-color: var(--accent-orange) !important;
+            border: 2px solid var(--ink) !important;
+            box-shadow: 1px 1px 0 var(--ink) !important;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSliderThumbValue"] {
+            font-family: "JetBrains Mono", monospace !important;
+            font-variant-numeric: tabular-nums !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            color: var(--ink) !important;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="select"] > div,
+        [data-testid="stSidebar"] [data-baseweb="input"] > div,
+        [data-testid="stSidebar"] .stNumberInput input {
+            min-height: 36px !important;
+            font-size: 0.82rem !important;
+        }
+
+        [data-testid="stSidebar"] .stNumberInput input {
+            font-family: "JetBrains Mono", monospace !important;
+            font-variant-numeric: tabular-nums !important;
+            font-weight: 700 !important;
         }
 
         .pending-notice {
             background-color: #FEF3C7;
             border: 2px solid var(--ink);
             border-radius: var(--radius-sharp);
-            padding: 9px 11px;
-            margin-top: 10px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            margin-bottom: 8px;
             font-family: "JetBrains Mono", monospace;
-            font-size: 0.72rem;
-            line-height: 1.4;
+            font-size: 0.71rem;
+            line-height: 1.38;
             color: #78350F;
             box-shadow: 2px 2px 0 var(--ink);
         }
@@ -949,12 +1105,17 @@ class DashboardApp:
 
     def _render_sidebar(self) -> tuple[str, dict[str, Any], float]:
         """Render navigation and warehouse configuration sidebar."""
+        current = st.session_state["sim_params"]
         with st.sidebar:
             st.markdown(
-                '<div class="sidebar-brand">'
-                '<div class="sidebar-brand-title">SMART WAREHOUSE</div>'
-                '<div class="sidebar-brand-sub">Fleet Control &amp; Analytics</div>'
-                "</div>",
+                f'<div class="sidebar-brand">'
+                f'<div class="sidebar-brand-title">SMART WAREHOUSE</div>'
+                f'<div class="sidebar-brand-sub">Fleet Control &amp; Analytics</div>'
+                f'<div class="sidebar-active-spec">'
+                f'<span class="sidebar-active-dot"></span>'
+                f'{current["width"]}×{current["height"]} · {current["num_robots"]}R · {current["algorithm"]}'
+                f"</div>"
+                f"</div>",
                 unsafe_allow_html=True,
             )
             st.markdown("### Navigation")
@@ -965,8 +1126,7 @@ class DashboardApp:
             )
 
             st.divider()
-            st.markdown("### Warehouse Configuration")
-            current = st.session_state["sim_params"]
+            st.markdown("### Warehouse Config")
 
             width = st.slider("Warehouse Width", min_value=8, max_value=30, value=int(current["width"]))
             height = st.slider("Warehouse Height", min_value=8, max_value=30, value=int(current["height"]))
@@ -995,7 +1155,7 @@ class DashboardApp:
             )
 
             st.divider()
-            st.markdown("### Algorithm & Execution")
+            st.markdown("### Algorithm & Speed")
             algorithm = st.selectbox(
                 "Pathfinding Algorithm",
                 options=["A*", "BFS"],
@@ -1037,10 +1197,13 @@ class DashboardApp:
             if pending_params != current:
                 st.markdown(
                     '<div class="pending-notice">'
-                    "<strong>Pending Changes:</strong> Click <b>Generate Warehouse</b> in the Control Center to apply new settings."
+                    "<strong>Pending Changes:</strong> Rebuild the warehouse to apply your updated settings."
                     "</div>",
                     unsafe_allow_html=True,
                 )
+                if st.button("Apply & Rebuild", width="stretch", type="primary"):
+                    self._regenerate_simulation(pending_params)
+                    st.rerun()
 
         return page, pending_params, sim_speed
 
